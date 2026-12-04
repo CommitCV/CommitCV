@@ -252,7 +252,8 @@ The repo picker also links every provider's own new-repository page (GitHub,
 GitLab, Bitbucket, Codeberg and self-hosted instances), for users with no
 repo yet.
 
-Set `VITE_TEMPLATE_REPO_URL` (build time, see `.env.example`) to offer "Create
+Set `VITE_TEMPLATE_REPO_URL` (read from the server's environment at
+request time, see below) to offer "Create
 from the CommitCV template" on `/connect`. It only links to the template for
 fork or use-template instructions and exists for attribution. Unset, the
 option is hidden. After signing in with GitHub the repo picker links to the
@@ -282,3 +283,14 @@ Every library card, local or remote, has a three-dot button (and a right-click
 menu) with Open, Download JSON / Typst / PDF, and Delete. Delete asks for
 confirmation on the card. For a remote card it commits the deletion to the
 default branch and pushes it.
+
+## Runtime settings
+
+The client's public settings (`VITE_UMAMI_*`, `UMAMI_*`, `VITE_GITHUB_BOT_ID`,
+`VITE_GITHUB_APP_SLUG`, `VITE_TEMPLATE_REPO_URL`, `VITE_CODEBERG_TEMPLATE_URL`)
+are read from the server's environment each time it serves the page, so one
+image serves every environment and nothing needs a rebuild. The server writes
+them into a `<script type="application/json" id="commitcv-config">` block
+(`server/runtime-config.ts`); a JSON block never runs, so the CSP is unchanged.
+Only that fixed list is exposed, and none of it is secret. A value set at build
+time is still used when the server does not provide one (local development).

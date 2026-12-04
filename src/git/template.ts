@@ -1,10 +1,14 @@
+import { setting } from "../config";
+
 /** The CommitCV template repo, offered for attribution. Unset hides it. */
-export const TEMPLATE_REPO_URL: string | undefined =
-    import.meta.env.VITE_TEMPLATE_REPO_URL || undefined;
+export const TEMPLATE_REPO_URL: string | undefined = setting(
+    "VITE_TEMPLATE_REPO_URL",
+);
 
 /** The CommitCV template on Codeberg: its create page with `template_id`. */
-const CODEBERG_TEMPLATE_URL: string | undefined =
-    import.meta.env.VITE_CODEBERG_TEMPLATE_URL || undefined;
+const CODEBERG_TEMPLATE_URL: string | undefined = setting(
+    "VITE_CODEBERG_TEMPLATE_URL",
+);
 
 export interface TemplateOffer {
     url: string;

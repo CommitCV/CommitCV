@@ -1,3 +1,4 @@
+import { setting } from "../config";
 import {
     AnalyticsEvents,
     type TAnalyticsEvent,
@@ -29,17 +30,13 @@ let initialized = false;
 let checkIntervalId: number | undefined;
 
 export function getUmamiConfig(): IUmamiConfig {
-    const url =
-        (import.meta.env.VITE_UMAMI_URL as string | undefined) ||
-        (import.meta.env.UMAMI_URL as string | undefined);
+    const url = setting("VITE_UMAMI_URL") || setting("UMAMI_URL");
     const websiteId =
-        (import.meta.env.VITE_UMAMI_ID as string | undefined) ||
-        (import.meta.env.UMAMI_ID as string | undefined) ||
-        (import.meta.env.VITE_UMAMI_WEBSITE_ID as string | undefined) ||
-        (import.meta.env.UMAMI_WEBSITE_ID as string | undefined);
-    const domains =
-        (import.meta.env.VITE_UMAMI_DOMAINS as string | undefined) ||
-        (import.meta.env.UMAMI_DOMAINS as string | undefined);
+        setting("VITE_UMAMI_ID") ||
+        setting("UMAMI_ID") ||
+        setting("VITE_UMAMI_WEBSITE_ID") ||
+        setting("UMAMI_WEBSITE_ID");
+    const domains = setting("VITE_UMAMI_DOMAINS") || setting("UMAMI_DOMAINS");
     const isProd = Boolean(import.meta.env.PROD);
 
     const enabled = Boolean(url && websiteId);
