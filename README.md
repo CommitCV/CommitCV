@@ -1,48 +1,58 @@
-# CommitCV - V3
+# CommitCV
 
-V3 of CommitCV is a complete rewrite of CommitCV, taking it from a 24-hour
-vibe-coded hackathon program to a well-planned, smooth, & robust application
-that you can trust to manage your resume (and hopefully more!).
+CommitCV is a private, local-first resume editor. Resumes stay in your browser
+and compile to PDF locally with Typst WebAssembly — nothing is sent to a
+rendering service. Optionally connect any HTTPS git repository to version
+control your resumes as commits.
 
-## What's New?
+## Features
 
-- Local-first Typst Web Assembly Compiler
-    - This means more more slow, server-compiled tex to render and download
-      your resume
-- Version control with git integration
-- Standardized UI, Components, Fonts, etc.
-- Human-authored-only Code
-- Infrastructure moved to Vite + React + TailwindCSS V4
+- **In-browser Typst WASM compiler** — live multi-page preview and PDF,
+  standalone Typst (`.typ`), and JSON export in a Web Worker.
+- **Structured visual editor** — toggleable sections, nested sections, inline
+  formatting, drag-and-drop reordering, and undo/redo history.
+- **Local resume library** — compressed storage in IndexedDB with cached
+  thumbnails, persistent storage requests, and legacy CommitCV import.
+- **Git version control** — connect any HTTPS git host via OAuth (GitHub App,
+  GitLab, Codeberg/Forgejo, Gitea) or an access token. Autosaves to session
+  branches, squashes into descriptive commits, merges remote changes, and
+  supports per-file version history and restore.
+- **Single-image server** — Node/Hono server providing OAuth sign-in, a
+  locked-down git CORS proxy, strict CSP, and runtime client configuration.
 
-## Development
+Built with Vite, React, TypeScript, and Tailwind CSS v4.
 
-Clone the repo and run:
+## Getting Started
+
+Requires Node.js 24+ and pnpm 10+.
 
 ```bash
 pnpm install
 pnpm dev
 ```
 
-Then open the local Vite URL in your browser.
+Open the local Vite URL printed in the terminal. Local editing and PDF export
+work without a backend server.
 
-### Production
+### Production Server
 
-Build and run the production server:
+Build the frontend and start the Node server:
 
 ```bash
 pnpm build
 pnpm server
 ```
 
-The server serves the built frontend and handles git host sign-in (OAuth)
-and the git proxy. Use `.env.example` for local configuration.
+The server serves `dist/`, injects public runtime settings from the
+environment, and exposes `/api/oauth` and `/api/git-proxy`. Copy `.env.example`
+to `.env` to configure git provider sign-in, proxy limits, templates, or
+analytics.
 
-## Documentation
-
-Read the [project documentation](docs/index.md), or build it with MkDocs:
+### Docker
 
 ```bash
-mkdocs serve
+docker build -t commitcv .
+docker run -p 8787:8787 --env-file .env commitcv
 ```
 
 ## Checks
@@ -53,3 +63,24 @@ pnpm test
 pnpm build
 pnpm test:e2e
 ```
+
+## Documentation
+
+Read the [project documentation](docs/index.md), or preview it locally with
+MkDocs:
+
+```bash
+mkdocs serve
+```
+
+- [Editor](docs/editor.md) — sections, formatting, history, and export
+- [Resume library](docs/library.md) — local and remote resume management
+- [Local storage](docs/local-storage.md) — IndexedDB, compression, and thumbnails
+- [Remote storage](docs/remote-storage.md) — git CORS proxy and server limits
+- [Git client](docs/git-sync.md) — OAuth, session branches, conflicts, and runtime config
+- [Typst preview](docs/typst-wasm.md) — Web Worker compilation and fonts
+- [Changelog](docs/changelog.md) — release notes
+
+## License
+
+Licensed under the GNU General Public License v3.0 (GPLv3).

@@ -231,7 +231,9 @@ jobs:
         if: needs.image.outputs.environment != '' && needs.image.outputs.digest != ''
         runs-on: gh-commitcv
         timeout-minutes: 10
-        environment: ${{ needs.image.outputs.environment }}
+        environment:
+            name: ${{ needs.image.outputs.environment }}
+            url: ${{ needs.image.outputs.environment == 'production' && 'https://commitcv.com' || format('https://{0}.commitcv.com', needs.image.outputs.environment) }}
         permissions:
             contents: read
             id-token: write

@@ -31,6 +31,10 @@ V3 is a ground-up rewrite on Vite, React and Tailwind CSS v4.
 - A git proxy in the production server forwards git requests so the browser can
   reach hosts without CORS. It only allows public https hosts, with limits on
   body size, response size and time. It never stores tokens.
+- Runtime client configuration injected by the server from environment variables
+  so one container image serves every environment.
+- Privacy Policy (`/privacy`) and Terms of Use (`/terms`) pages, plus anonymous
+  self-hosted Umami usage and git flow analytics.
 - Docker image, container smoke test and MkDocs documentation site.
 - Unit tests (Vitest) and end-to-end tests (Playwright).
 - Undo and redo from the editor toolbar or with keyboard shortcuts.
@@ -82,7 +86,5 @@ V3 is a ground-up rewrite on Vite, React and Tailwind CSS v4.
   or removed.
 - A failed Typst start-up can be retried without reloading the page.
 - A failed export shows an error instead of failing silently.
-- GitHub file names containing `#` or `?` load and save the right file.
-    > > > > > > > a4af50b (feat(home): match the mockup and accept dropped
-    > > > > > > > files) Before, the browser opened the file in place of the
-    > > > > > > > app.
+- Dropping a JSON file on the home page upload box opens it in the editor.
+  Before, the browser opened the file in place of the app.
