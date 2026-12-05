@@ -1,5 +1,6 @@
 import { serveStatic } from "@hono/node-server/serve-static";
 import { Hono } from "hono";
+import type { Context } from "hono";
 import { readFile } from "node:fs/promises";
 import { dirname, join, relative } from "node:path";
 import { fileURLToPath } from "node:url";
@@ -10,6 +11,7 @@ import { oauthApi } from "./oauth.ts";
 import type { OAuthOptions } from "./oauth.ts";
 import { loadOAuthApps } from "./oauth-providers.ts";
 import { randomBytes } from "node:crypto";
+import { injectRuntimeConfig } from "./runtime-config.ts";
 
 const here = dirname(fileURLToPath(import.meta.url));
 
@@ -85,6 +87,15 @@ export function createApp(options: CreateAppOptions = {}): Hono {
     const distDir = options.distDir ?? join(here, "..", "dist");
     const root = relative(process.cwd(), distDir) || ".";
 
+    const shell = async (c: Context) =>
+        c.html(
+            injectRuntimeConfig(
+                await readFile(join(distDir, "index.html"), "utf8"),
+            ),
+        );
+    // The page itself is rendered, not served from disk, to carry the config.
+    app.get("/", shell);
+    app.get("/index.html", shell);
     app.use("/*", serveStatic({ root }));
     app.get("*", async (c) => {
         // Assets and API misses must not fall back to the SPA.
@@ -94,7 +105,7 @@ export function createApp(options: CreateAppOptions = {}): Hono {
         ) {
             return c.notFound();
         }
-        return c.html(await readFile(join(distDir, "index.html"), "utf8"));
+        return shell(c);
     });
 
     return app;

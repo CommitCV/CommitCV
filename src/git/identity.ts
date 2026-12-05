@@ -1,3 +1,5 @@
+import { setting } from "../config";
+
 export interface GitIdentity {
     name: string;
     email: string;
@@ -21,8 +23,8 @@ export function authorFor(profile?: Partial<GitIdentity>): GitIdentity {
     };
 }
 
-const BOT_ID = import.meta.env.VITE_GITHUB_BOT_ID;
-const APP_SLUG = import.meta.env.VITE_GITHUB_APP_SLUG;
+const BOT_ID = setting("VITE_GITHUB_BOT_ID");
+const APP_SLUG = setting("VITE_GITHUB_APP_SLUG");
 
 /**
  * Credited on every commit as a `Co-authored-by` trailer. With the GitHub
