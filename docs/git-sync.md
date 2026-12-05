@@ -17,7 +17,11 @@ with isomorphic-git. The connect flow and storage adapter below build on it.
 
 The author is the user (name and email supplied by the caller, falling back
 to `CommitCV user <noreply@commitcv.com>`). The committer is always the bot
-`CommitCV <commit@commitcv.com>`, defined once in `identity.ts`.
+`CommitCV <commit@commitcv.com>`, defined once in `identity.ts`. Commits also
+append a `Co-authored-by` trailer crediting the GitHub App bot when
+`VITE_GITHUB_BOT_ID` and `VITE_GITHUB_APP_SLUG` are configured (or
+`CommitCV <commit@commitcv.com>` otherwise); history and session views strip
+the trailer for display.
 
 ## How it works
 
@@ -53,9 +57,9 @@ is an ordinary edit (see [Editor](editor.md#version-history)).
 
 ## Connecting a repository
 
-`/connect` (linked from the library and home page) takes a git https URL, an
-access token, the author name and email (the name is prefilled from a GitHub
-sign-in when there is one) and an optional label. **Test connection** runs a
+`/connect` (linked from `/signin` via "Use an access token instead") takes a
+git https URL, an access token, the author name and email, and an optional
+label. **Test connection** runs a
 shallow `cloneOrOpen` and reports success, an auth failure or a network
 failure; messages never contain the token. **Connect** tests, then saves the
 connection. A saved connection's repo lists its root `.json` files; opening
@@ -71,7 +75,8 @@ Access and refresh tokens are AES-GCM encrypted at rest with a non-extractable
 key kept in the `keys` store, so they are not readable as plain text on disk or
 in devtools. That does not stop a script running on the origin, so the server
 also sends a strict `Content-Security-Policy` on HTML responses
-(`server/csp.ts`): only our own code and the `VITE_UMAMI_URL` origin may run.
+(`server/csp.ts`): only our own code and the `VITE_UMAMI_URL` (or `UMAMI_URL`)
+origin may run.
 
 Create a token with permission to read and write repository contents:
 
@@ -82,13 +87,15 @@ Create a token with permission to read and write repository contents:
 
 ## Sign in with a git host
 
-Instead of pasting a token, `/connect` can offer **Sign in with GitHub / GitLab /
+Instead of pasting a token, `/signin` can offer **Sign in with GitHub / GitLab /
 Bitbucket / Gitea / Forgejo**. A provider appears only when the operator has
-configured an OAuth app for it (`GET /api/oauth/providers` lists the
+configured an OAuth app for it (Bitbucket is experimental and also requires
+`OAUTH_BITBUCKET_ENABLED=true`; `GET /api/oauth/providers` lists the
 configured providers and instance hosts, never secrets). The flow is the
 authorization code grant with PKCE where the provider supports it (not
 Bitbucket). After signing in the page shows a repo picker (first 100 repos
-with a search box, or paste a URL), then runs the usual test and save. The
+with a search box, or paste a URL, with author name and email prefilled from
+the host), then runs the usual test and save. The
 saved connection is the same record as a pasted token, so git traffic is
 unchanged. The connection is created only once a repo is chosen, because it
 is keyed on the repo URL.
@@ -100,13 +107,13 @@ Register an OAuth app per provider with redirect URI
 Set `SESSION_SECRET` (HMAC key for the signed state cookie); production
 refuses to offer sign-in without it.
 
-| Provider  | Env                                                                       | Scopes                                                                             |
-| --------- | ------------------------------------------------------------------------- | ---------------------------------------------------------------------------------- |
-| GitHub    | `OAUTH_GITHUB_CLIENT_ID/SECRET`                                           | GitHub App: Contents read/write, Metadata read; the user picks repos               |
-| GitLab    | `OAUTH_GITLAB_CLIENT_ID/SECRET`, `OAUTH_GITLAB_INSTANCES` for self-hosted | `read_api read_user read_repository write_repository`                              |
-| Bitbucket | `OAUTH_BITBUCKET_CLIENT_ID/SECRET`                                        | Set on the OAuth consumer: Account read, Repositories write. Needs a callback URL. |
-| Gitea     | `OAUTH_GITEA_INSTANCES`                                                   | `write:repository read:user`                                                       |
-| Forgejo   | `OAUTH_FORGEJO_INSTANCES` (Codeberg is Forgejo)                           | `write:repository read:user`                                                       |
+| Provider  | Env                                                                                    | Scopes                                                                             |
+| --------- | -------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------- |
+| GitHub    | `OAUTH_GITHUB_CLIENT_ID/SECRET`                                                        | GitHub App: Contents read/write, Metadata read; the user picks repos               |
+| GitLab    | `OAUTH_GITLAB_CLIENT_ID/SECRET`, `OAUTH_GITLAB_INSTANCES` for self-hosted              | `read_api read_user read_repository write_repository`                              |
+| Bitbucket | `OAUTH_BITBUCKET_CLIENT_ID/SECRET` (plus `OAUTH_BITBUCKET_ENABLED=true`, experimental) | Set on the OAuth consumer: Account read, Repositories write. Needs a callback URL. |
+| Gitea     | `OAUTH_GITEA_INSTANCES`                                                                | `write:repository read:user`                                                       |
+| Forgejo   | `OAUTH_FORGEJO_INSTANCES` (Codeberg is Forgejo)                                        | `write:repository read:user`                                                       |
 
 **GitHub is a GitHub App**, not an OAuth App, so access is limited to the
 repositories the user installs it on. Register it with callback URL
@@ -127,7 +134,7 @@ instances the operator configured can be signed in to. For any other instance
 The server sees the token transiently, during the code exchange and the
 handoff, and never stores or logs it. The callback keeps the token in an
 in-memory map under a random single-use nonce for 60 seconds (capped at 1000
-entries) and redirects to `/connect?signed_in=<provider>` with the nonce in a
+entries) and redirects to `/signin?signed_in=<provider>` with the nonce in a
 short-lived httpOnly cookie. The page POSTs `/api/oauth/handoff` (same-origin
 only, `Cache-Control: no-store`), receives the token once and the entry is
 deleted. The token never appears in a URL or persistent cookie. The state and
@@ -139,7 +146,7 @@ One small route exists because provider APIs send no CORS headers:
 `GET /api/oauth/repos?provider&host&q`. It takes the token in the
 `Authorization` header, only talks to configured hosts and stores nothing.
 
-GitLab, Bitbucket, Gitea and Forgejo issue expiring tokens. The connection
+GitHub Apps, GitLab, Bitbucket, Gitea and Forgejo issue expiring tokens. The connection
 then also keeps `oauth: { host, refreshToken, expiresAt }` (IndexedDB only).
 When a saved connection is opened with an expired token, the client calls
 `POST /api/oauth/refresh` (the client secret stays on the server, nothing is
@@ -173,7 +180,7 @@ sees deliberate commits and history stays clean.
   is rejected and `saveSession` throws `SessionDivergedError` (see below).
 - **Failures**: the commit stays local and the next attempt only pushes. Retries
   back off 60s, 120s, then 240s (cap). An auth failure stops retrying until
-  another document is loaded and the toolbar links to `/connect`.
+  another document is loaded and the toolbar links to `/signin`.
 - **Commit Changes** (`commit`, also what `save` does): exactly one commit on
   the default branch whose parent is the current default head, built with
   plumbing (`GitClient.squashToDefault`, no rebase). The message is
@@ -253,21 +260,27 @@ GitLab, Bitbucket, Codeberg and self-hosted instances), for users with no
 repo yet.
 
 Set `VITE_TEMPLATE_REPO_URL` (read from the server's environment at
-request time, see below) to offer "Create
-from the CommitCV template" on `/connect`. It only links to the template for
-fork or use-template instructions and exists for attribution. Unset, the
-option is hidden. After signing in with GitHub the repo picker links to the
-template's `/generate` page (GitHub's "Use this template"). The user creates
-the repo there, adds it to the CommitCV app's installation, then signs in
-again to pick it. The official template is `https://github.com/CommitCV/resume`.
+request time, see below) to offer "Create from the CommitCV template" on
+`/connect` and in the repo picker. It only links to the template for fork,
+import, or use-template instructions and exists for attribution. Unset, the
+option is hidden. In the repo picker:
+
+- GitHub links to the template's `/generate` page ("Use this template"). The
+  user creates the repo there, adds it to the CommitCV app's installation, then
+  signs in again to pick it.
+- Codeberg uses `VITE_CODEBERG_TEMPLATE_URL` when set.
+- GitLab and Bitbucket link to their repository import pages with
+  `VITE_TEMPLATE_REPO_URL`.
+
+The official template is `https://github.com/CommitCV/resume`.
 
 ## Sign-in page
 
 `/signin` is the front door: it lists only the git hosts the server offers,
 then the repo picker, then sends the user to `/library`. Entry points (the
-library, the resume selector, "Reconnect" and the header's Sign In) link
-there. `/connect` still exists for pasting an access token and managing saved
-connections.
+library, the resume selector, "Reconnect", and the header's "Sign in with Git")
+link there. `/connect` handles pasting an access token directly; saved
+connections are viewed and removed from `/library`.
 
 ## Remote previews
 
