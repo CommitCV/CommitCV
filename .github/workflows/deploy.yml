@@ -228,7 +228,11 @@ jobs:
 
     deploy:
         needs: image
-        if: needs.image.outputs.environment != '' && needs.image.outputs.digest != ''
+        # !cancelled() so a skipped test job (workflow_dispatch) doesn't skip deploy
+        if: >-
+            ${{ !cancelled() && needs.image.result == 'success'
+            && needs.image.outputs.environment != ''
+            && needs.image.outputs.digest != '' }}
         runs-on: gh-commitcv
         timeout-minutes: 10
         environment:
