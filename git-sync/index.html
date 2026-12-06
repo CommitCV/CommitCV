@@ -1,0 +1,1556 @@
+
+<!doctype html>
+<html lang="en" class="no-js">
+  <head>
+    
+      <meta charset="utf-8">
+      <meta name="viewport" content="width=device-width,initial-scale=1">
+      
+        <meta name="description" content="Private, local-first resume editing with Typst and git storage">
+      
+      
+      
+      
+        <link rel="prev" href="../remote-storage/">
+      
+      
+        <link rel="next" href="../commit-messages/">
+      
+      
+        
+      
+      
+      <link rel="icon" href="../assets/images/favicon.png">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.8.2">
+    
+    
+      
+        <title>Git client - CommitCV</title>
+      
+    
+    
+      <link rel="stylesheet" href="../assets/stylesheets/main.57a0d79d.min.css">
+      
+      
+
+
+    
+    
+      
+    
+    
+      
+        
+        
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Roboto:300,300i,400,400i,700,700i%7CRoboto+Mono:400,400i,700,700i&display=fallback">
+        <style>:root{--md-text-font:"Roboto";--md-code-font:"Roboto Mono"}</style>
+      
+    
+    
+    <script>__md_scope=new URL("..",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    
+      
+
+    
+    
+  </head>
+  
+  
+    <body dir="ltr">
+  
+    
+    <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
+    <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search" autocomplete="off">
+    <label class="md-overlay" for="__drawer"></label>
+    <div data-md-component="skip">
+      
+        
+        <a href="#git-client" class="md-skip">
+          Skip to content
+        </a>
+      
+    </div>
+    <div data-md-component="announce">
+      
+    </div>
+    
+    
+      
+
+  
+
+<header class="md-header md-header--shadow" data-md-component="header">
+  <nav class="md-header__inner md-grid" aria-label="Header">
+    <a href=".." title="CommitCV" class="md-header__button md-logo" aria-label="CommitCV" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    <label class="md-header__button md-icon" for="__drawer">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z"/></svg>
+    </label>
+    <div class="md-header__title" data-md-component="header-title">
+      <div class="md-header__ellipsis">
+        <div class="md-header__topic">
+          <span class="md-ellipsis">
+            CommitCV
+          </span>
+        </div>
+        <div class="md-header__topic" data-md-component="header-topic">
+          <span class="md-ellipsis">
+            
+              Git client
+            
+          </span>
+        </div>
+      </div>
+    </div>
+    
+    
+      <script>var palette=__md_get("__palette");if(palette&&palette.color){if("(prefers-color-scheme)"===palette.color.media){var media=matchMedia("(prefers-color-scheme: light)"),input=document.querySelector(media.matches?"[data-md-color-media='(prefers-color-scheme: light)']":"[data-md-color-media='(prefers-color-scheme: dark)']");palette.color.media=input.getAttribute("data-md-color-media"),palette.color.scheme=input.getAttribute("data-md-color-scheme"),palette.color.primary=input.getAttribute("data-md-color-primary"),palette.color.accent=input.getAttribute("data-md-color-accent")}for(var[key,value]of Object.entries(palette.color))document.body.setAttribute("data-md-color-"+key,value)}</script>
+    
+    
+    
+      
+      
+        <label class="md-header__button md-icon" for="__search">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        </label>
+        <div class="md-search" data-md-component="search" role="dialog">
+  <label class="md-search__overlay" for="__search"></label>
+  <div class="md-search__inner" role="search">
+    <form class="md-search__form" name="search">
+      <input type="text" class="md-search__input" name="query" aria-label="Search" placeholder="Search" autocapitalize="off" autocorrect="off" autocomplete="off" spellcheck="false" data-md-component="search-query" required>
+      <label class="md-search__icon md-icon" for="__search">
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+      </label>
+      <nav class="md-search__options" aria-label="Search">
+        
+        <button type="reset" class="md-search__icon md-icon" title="Clear" aria-label="Clear" tabindex="-1">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg>
+        </button>
+      </nav>
+      
+    </form>
+    <div class="md-search__output">
+      <div class="md-search__scrollwrap" tabindex="0" data-md-scrollfix>
+        <div class="md-search-result" data-md-component="search-result">
+          <div class="md-search-result__meta">
+            Initializing search
+          </div>
+          <ol class="md-search-result__list" role="presentation"></ol>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+      
+    
+    
+  </nav>
+  
+</header>
+    
+    <div class="md-container" data-md-component="container">
+      
+      
+        
+          
+        
+      
+      <main class="md-main" data-md-component="main">
+        <div class="md-main__inner md-grid">
+          
+            
+              
+              <div class="md-sidebar md-sidebar--primary" data-md-component="sidebar" data-md-type="navigation" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+
+
+<nav class="md-nav md-nav--primary" aria-label="Navigation" data-md-level="0">
+  <label class="md-nav__title" for="__drawer">
+    <a href=".." title="CommitCV" class="md-nav__button md-logo" aria-label="CommitCV" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    CommitCV
+  </label>
+  
+  <ul class="md-nav__list" data-md-scrollfix>
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href=".." class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Home
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../editor/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Editor
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../schema/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Resume schema
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../library/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Resume library
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../local-storage/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Local storage
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../remote-storage/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Remote storage
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+    
+  
+  
+  
+    <li class="md-nav__item md-nav__item--active">
+      
+      <input class="md-nav__toggle md-toggle" type="checkbox" id="__toc">
+      
+      
+        
+      
+      
+        <label class="md-nav__link md-nav__link--active" for="__toc">
+          
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Git client
+  
+
+    
+  </span>
+  
+  
+
+          <span class="md-nav__icon md-icon"></span>
+        </label>
+      
+      <a href="./" class="md-nav__link md-nav__link--active">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Git client
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+      
+        
+
+<nav class="md-nav md-nav--secondary" aria-label="Table of contents">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Table of contents
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#commit-identity" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Commit identity
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#how-it-works" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        How it works
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#shallow-history" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Shallow history
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#version-history" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Version history
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#connecting-a-repository" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Connecting a repository
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#sign-in-with-a-git-host" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Sign in with a git host
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Sign in with a git host">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#operator-setup" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Operator setup
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#privacy" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Privacy
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#storage-adapter" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Storage adapter
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#sessions-and-autosave" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Sessions and autosave
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#resuming-a-session" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Resuming a session
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#when-the-default-branch-moved" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        When the default branch moved
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#template-repository" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Template repository
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#sign-in-page" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Sign-in page
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#remote-previews" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Remote previews
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#card-actions" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Card actions
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#runtime-settings" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Runtime settings
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../commit-messages/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Commit messages
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../typst-wasm/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Typst preview
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../testing/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Testing
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../changelog/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Changelog
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+      
+        
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_12" >
+        
+          
+          <label class="md-nav__link" for="__nav_12" id="__nav_12_label" tabindex="">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Reference
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_12_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_12">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Reference
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../aliases/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Path aliases
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../fonts/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Fonts
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+      
+        
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_13" >
+        
+          
+          <label class="md-nav__link" for="__nav_13" id="__nav_13_label" tabindex="">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Legal
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_13_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_13">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Legal
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../legal/privacy/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Privacy policy
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../legal/terms/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Terms of use
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+  </ul>
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+            
+              
+              <div class="md-sidebar md-sidebar--secondary" data-md-component="sidebar" data-md-type="toc" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+<nav class="md-nav md-nav--secondary" aria-label="Table of contents">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Table of contents
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#commit-identity" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Commit identity
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#how-it-works" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        How it works
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#shallow-history" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Shallow history
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#version-history" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Version history
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#connecting-a-repository" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Connecting a repository
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#sign-in-with-a-git-host" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Sign in with a git host
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Sign in with a git host">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#operator-setup" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Operator setup
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#privacy" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Privacy
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#storage-adapter" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Storage adapter
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#sessions-and-autosave" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Sessions and autosave
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#resuming-a-session" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Resuming a session
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#when-the-default-branch-moved" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        When the default branch moved
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#template-repository" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Template repository
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#sign-in-page" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Sign-in page
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#remote-previews" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Remote previews
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#card-actions" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Card actions
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#runtime-settings" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Runtime settings
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+          
+          
+            <div class="md-content" data-md-component="content">
+              
+              <article class="md-content__inner md-typeset">
+                
+                  
+
+
+
+<h1 id="git-client">Git client</h1>
+<p><code>src/git/</code> is the low-level layer for syncing resumes to any https git host
+with isomorphic-git. The connect flow and storage adapter below build on it.</p>
+<ul>
+<li><code>remote-config.ts</code>: <code>parseRepoUrl</code> (https only; SSH URLs and URLs with
+  embedded credentials are rejected), <code>detectProvider</code>, <code>authFor</code> (per-host
+  Basic credentials for the token) and <code>corsProxyFor</code> (the server's
+  <code>/api/git-proxy</code>, see <a href="../remote-storage/">Remote storage</a>).</li>
+<li><code>git-client.ts</code>: <code>GitClient</code>, built from injected <code>fs</code>, <code>http</code>, <code>corsProxy</code>,
+  credentials and author, so tests run on an in-memory fs and a local server.</li>
+<li><code>load.ts</code>: <code>loadGit()</code> imports isomorphic-git and LightningFS (IndexedDB)
+  on demand, so the code is a separate chunk that loads only when a remote is
+  used. It also installs the <code>Buffer</code> global that isomorphic-git needs.</li>
+</ul>
+<h2 id="commit-identity">Commit identity</h2>
+<p>The author is the user (name and email supplied by the caller, falling back
+to <code>CommitCV user &lt;noreply@commitcv.com&gt;</code>). The committer is always the bot
+<code>CommitCV &lt;commit@commitcv.com&gt;</code>, defined once in <code>identity.ts</code>. Commits also
+append a <code>Co-authored-by</code> trailer crediting the GitHub App bot when
+<code>VITE_GITHUB_BOT_ID</code> and <code>VITE_GITHUB_APP_SLUG</code> are configured (or
+<code>CommitCV &lt;commit@commitcv.com&gt;</code> otherwise); history and session views strip
+the trailer for display.</p>
+<h2 id="how-it-works">How it works</h2>
+<p>Clones are shallow, single-branch and have no working tree. Reads use the
+object database directly (<code>readBlob</code> on a commit). <code>commitFile</code> writes the
+blob, rebuilds the trees along the path and calls <code>commit({ tree })</code>, so no
+index or checkout is needed. A new branch starts from the default branch
+head. Pushes use isomorphic-git's fast-forward check; a rejected push throws
+<code>GitConflictError</code>, 401/403 throw <code>GitAuthError</code>, transport failures throw
+<code>GitNetworkError</code>. Error messages never contain the token.</p>
+<h2 id="shallow-history">Shallow history</h2>
+<p><code>log(ref, path)</code> sees only fetched commits. In a shallow clone the oldest
+fetched commit looks like it changed every file, and older edits are missing
+until <code>deepen(n)</code> fetches more. Tokens stay in the browser; the proxy only
+forwards the <code>Authorization</code> header.</p>
+<h2 id="version-history">Version history</h2>
+<p><code>GitResumeStorage.history(id, { limit, before })</code> lists the default-branch
+commits that changed a file, newest first. Because Commit Changes squashes a
+session into one commit, these are the user's meaningful restore points;
+session-branch commits are never listed. <code>loadAt(id, sha)</code> returns the
+validated resume at a commit (legacy files are migrated; an unreadable one
+raises a readable error) and caches it per sha. Clones are shallow, so when
+fewer than a page of commits is fetched, <code>history</code> calls <code>deepen</code> first, and
+<code>hasMore</code> stays true while the clone is still shallow ("Load older" in the
+UI). A shallow clone reports its oldest fetched commit as touching every file,
+so that entry is withheld until the history behind it is fetched. A deleted or
+not-yet-created file has no history, and renames are not followed. Restoring
+is an ordinary edit (see <a href="../editor/#version-history">Editor</a>).</p>
+<h2 id="connecting-a-repository">Connecting a repository</h2>
+<p><code>/connect</code> (linked from <code>/signin</code> via "Use an access token instead") takes a
+git https URL, an access token, the author name and email, and an optional
+label. <strong>Test connection</strong> runs a
+shallow <code>cloneOrOpen</code> and reports success, an auth failure or a network
+failure; messages never contain the token. <strong>Connect</strong> tests, then saves the
+connection. A saved connection's repo lists its root <code>.json</code> files; opening
+one loads it into the editor, and a new resume can be created and committed
+straight into the repo. The library page lists every connected repo.</p>
+<p>Tokens are stored only in IndexedDB (<code>connections</code> store, database version 5,
+shared opener in <code>src/storage/db.ts</code>). They never go in localStorage, the
+persisted draft or the resume source, which is
+<code>{ kind: "git", connectionId, path }</code>. Removing a connection deletes its token.</p>
+<p>Access and refresh tokens are AES-GCM encrypted at rest with a non-extractable
+key kept in the <code>keys</code> store, so they are not readable as plain text on disk or
+in devtools. That does not stop a script running on the origin, so the server
+also sends a strict <code>Content-Security-Policy</code> on HTML responses
+(<code>server/csp.ts</code>): only our own code and the <code>VITE_UMAMI_URL</code> (or <code>UMAMI_URL</code>)
+origin may run.</p>
+<p>Create a token with permission to read and write repository contents:</p>
+<ul>
+<li>GitHub: fine-grained token for the repository with Contents: Read and write.</li>
+<li>GitLab: <code>read_repository</code> and <code>write_repository</code> scopes.</li>
+<li>Bitbucket: repository access token with Repositories: Write.</li>
+<li>Gitea, Forgejo, Codeberg: application token with repository read and write.</li>
+</ul>
+<h2 id="sign-in-with-a-git-host">Sign in with a git host</h2>
+<p>Instead of pasting a token, <code>/signin</code> can offer <strong>Sign in with GitHub / GitLab /
+Bitbucket / Gitea / Forgejo</strong>. A provider appears only when the operator has
+configured an OAuth app for it (Bitbucket is experimental and also requires
+<code>OAUTH_BITBUCKET_ENABLED=true</code>; <code>GET /api/oauth/providers</code> lists the
+configured providers and instance hosts, never secrets). The flow is the
+authorization code grant with PKCE where the provider supports it (not
+Bitbucket). After signing in the page shows a repo picker (first 100 repos
+with a search box, or paste a URL, with author name and email prefilled from
+the host), then runs the usual test and save. The
+saved connection is the same record as a pasted token, so git traffic is
+unchanged. The connection is created only once a repo is chosen, because it
+is keyed on the repo URL.</p>
+<h3 id="operator-setup">Operator setup</h3>
+<p>Register an OAuth app per provider with redirect URI
+<code>PUBLIC_URL/api/oauth/callback</code>, then set the env vars (see <code>.env.example</code>).
+Set <code>SESSION_SECRET</code> (HMAC key for the signed state cookie); production
+refuses to offer sign-in without it.</p>
+<table>
+<thead>
+<tr>
+<th>Provider</th>
+<th>Env</th>
+<th>Scopes</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>GitHub</td>
+<td><code>OAUTH_GITHUB_CLIENT_ID/SECRET</code></td>
+<td>GitHub App: Contents read/write, Metadata read; the user picks repos</td>
+</tr>
+<tr>
+<td>GitLab</td>
+<td><code>OAUTH_GITLAB_CLIENT_ID/SECRET</code>, <code>OAUTH_GITLAB_INSTANCES</code> for self-hosted</td>
+<td><code>read_api read_user read_repository write_repository</code></td>
+</tr>
+<tr>
+<td>Bitbucket</td>
+<td><code>OAUTH_BITBUCKET_CLIENT_ID/SECRET</code> (plus <code>OAUTH_BITBUCKET_ENABLED=true</code>, experimental)</td>
+<td>Set on the OAuth consumer: Account read, Repositories write. Needs a callback URL.</td>
+</tr>
+<tr>
+<td>Gitea</td>
+<td><code>OAUTH_GITEA_INSTANCES</code></td>
+<td><code>write:repository read:user</code></td>
+</tr>
+<tr>
+<td>Forgejo</td>
+<td><code>OAUTH_FORGEJO_INSTANCES</code> (Codeberg is Forgejo)</td>
+<td><code>write:repository read:user</code></td>
+</tr>
+</tbody>
+</table>
+<p><strong>GitHub is a GitHub App</strong>, not an OAuth App, so access is limited to the
+repositories the user installs it on. Register it with callback URL
+<code>PUBLIC_URL/api/oauth/callback</code>, leave device flow off, and set
+<code>VITE_GITHUB_APP_SLUG</code> (the name in <code>github.com/apps/&lt;slug&gt;</code>) so the picker can
+link to "Choose which repositories CommitCV can access". User tokens expire
+after 8 hours and are renewed through the refresh token.</p>
+<p><code>OAUTH_&lt;PROVIDER&gt;_INSTANCES</code> is JSON mapping a host to its app, for example
+<code>{"codeberg.org":{"clientId":"...","clientSecret":"..."}}</code>.</p>
+<p><strong>Self-hosted limitation:</strong> an OAuth app is registered per instance, so only
+instances the operator configured can be signed in to. For any other instance
+(and any provider without credentials) use the token flow above.</p>
+<h3 id="privacy">Privacy</h3>
+<p>The server sees the token transiently, during the code exchange and the
+handoff, and never stores or logs it. The callback keeps the token in an
+in-memory map under a random single-use nonce for 60 seconds (capped at 1000
+entries) and redirects to <code>/signin?signed_in=&lt;provider&gt;</code> with the nonce in a
+short-lived httpOnly cookie. The page POSTs <code>/api/oauth/handoff</code> (same-origin
+only, <code>Cache-Control: no-store</code>), receives the token once and the entry is
+deleted. The token never appears in a URL or persistent cookie. The state and
+PKCE verifier live in a signed, httpOnly, SameSite=Lax cookie (Secure on an
+https <code>PUBLIC_URL</code>); <code>redirect_uri</code> is built from <code>PUBLIC_URL</code> and the return
+path must be a same-origin relative path.</p>
+<p>One small route exists because provider APIs send no CORS headers:
+<code>GET /api/oauth/repos?provider&amp;host&amp;q</code>. It takes the token in the
+<code>Authorization</code> header, only talks to configured hosts and stores nothing.</p>
+<p>GitHub Apps, GitLab, Bitbucket, Gitea and Forgejo issue expiring tokens. The connection
+then also keeps <code>oauth: { host, refreshToken, expiresAt }</code> (IndexedDB only).
+When a saved connection is opened with an expired token, the client calls
+<code>POST /api/oauth/refresh</code> (the client secret stays on the server, nothing is
+stored) and saves the new token; if that fails the old token is used and the
+git call reports an auth error, so the user reconnects. A mid-session auth
+failure is not retried yet.</p>
+<h2 id="storage-adapter">Storage adapter</h2>
+<p><code>GitResumeStorage</code> (<code>src/storage/git-resume-storage.ts</code>) implements
+<code>IResumeStorage</code> over <code>GitClient</code>. Each call fetches first, drops unpushed
+local commits on the default branch and runs one at a time. <code>remove</code> commits a
+deletion to the default branch. Entries have no dates: a shallow clone cannot
+say when a file last changed. 401/403 become <code>UnauthorizedError</code>.</p>
+<h2 id="sessions-and-autosave">Sessions and autosave</h2>
+<p>Editing a git-backed resume happens on a session branch
+<code>commitcv/&lt;file-slug&gt;-&lt;shortid&gt;</code>, one per file, so the default branch only
+sees deliberate commits and history stays clean.</p>
+<ul>
+<li><strong>Autosave</strong> (<code>src/store/git-autosave.ts</code>, started by the editor page):
+  while the document is dirty, <code>saveSession</code> runs about 30s after the last
+  change, never starting closer than 60s to the previous push, and at the
+  latest 60s after the first unsaved change. It also flushes when the page is
+  hidden or the editor is left. The first autosave creates the branch from
+  the default head; each one commits the file (author the user, committer the
+  bot, message and body from <code>generateCommitMessage</code>/<code>generateCommitBody</code>
+  against the previous session content) and pushes the branch as a normal
+  fast-forward. If the remote branch has commits this browser lacks, the push
+  is rejected and <code>saveSession</code> throws <code>SessionDivergedError</code> (see below).</li>
+<li><strong>Failures</strong>: the commit stays local and the next attempt only pushes. Retries
+  back off 60s, 120s, then 240s (cap). An auth failure stops retrying until
+  another document is loaded and the toolbar links to <code>/signin</code>.</li>
+<li><strong>Commit Changes</strong> (<code>commit</code>, also what <code>save</code> does): exactly one commit on
+  the default branch whose parent is the current default head, built with
+  plumbing (<code>GitClient.squashToDefault</code>, no rebase). The message is
+  <code>generateCommitMessage(defaultContent, final)</code> with the matching body. Then
+  the session branch is deleted remotely and locally and the session cleared.
+  Nothing to commit (content equals the default branch) just ends the session.</li>
+<li><strong>Session state</strong> is stored in IndexedDB (<code>sessions</code> store, see
+  <code>src/git/sessions.ts</code>): connection, path, branch, base sha (the default
+  head when the file was loaded), latest local and pushed shas, start time,
+  and <code>lastContent</code>, the document of a local commit that is not pushed yet.</li>
+</ul>
+<h2 id="resuming-a-session">Resuming a session</h2>
+<p>A session outlives the tab: closing the browser or switching devices leaves
+<code>commitcv/&lt;slug&gt;-&lt;id&gt;</code> on the remote.</p>
+<ul>
+<li><strong>Detect</strong> (<code>findSessions(path)</code>, <code>listSessions()</code>): list remote branches
+  under <code>commitcv/</code>, keep those whose name carries the file's slug (ids have
+  no dash, so <code>a.json</code> and <code>a-1.json</code> stay apart), and read each with
+  <code>GitClient.sessionCommits</code>, which fetches the branch and the default branch
+  and returns the commits not in default history plus the base they branch
+  from. A branch counts only if it is ahead of default and changes that file.
+  Each result is <code>{ path, branch, headSha, baseSha, lastCommit, aheadBy,
+local? }</code>, newest activity first; <code>local</code> is this browser's record. A local
+  record whose first push failed is reported too; a record whose branch is
+  gone from the remote (squashed or discarded elsewhere) is dropped.</li>
+<li><strong>Open flow</strong> (<code>src/store/open-git-resume.ts</code>, dialog in
+  <code>src/components/session/</code>, used by one hook for the connect page and the
+  library): a file with a session is not loaded. A dialog offers <strong>Continue
+  session</strong>, <strong>Squash it now</strong> (confirm; commits the session, or the unsaved
+  local edits when there are some), <strong>Discard session</strong> (confirm; deletes the
+  remote and local branch and the record, then opens the default version) or
+  Cancel. There is no read-only "open the committed version": while a session
+  exists it must be continued, squashed or discarded, so a file never has more
+  than one active session. If several exist (two devices), each is listed.</li>
+<li><strong>Continue</strong> (<code>inspectSession</code> then <code>resolveSession</code>): if this browser has
+  <code>lastContent</code> newer than the remote head it asks "Use my unsaved local
+  edits" or "Use session as saved". Taking the saved version resets the local
+  branch to the remote one; afterwards the session record points at the
+  remote head (<code>lastPushedSha</code> = head) and autosave fast-forwards the same
+  branch. On a device with no record one is created from the remote branch.</li>
+<li><strong>Divergence</strong>: if the remote head differs from our <code>lastPushedSha</code> (another
+  device pushed), or an autosave push is rejected, the editor pauses autosave
+  ("Sync paused") and asks "This session was updated elsewhere": <strong>Use remote
+  version</strong> adopts their head, <strong>Keep my version (overwrite remote)</strong> is the
+  only path that force-pushes (<code>saveSession(..., { force: true })</code>).</li>
+<li><strong>Stale sessions</strong>: if the default branch moved, Continue still works and
+  squash uses the merge and conflict path above; a conflict opens the session
+  in the editor with the usual Keep mine / Take remote prompt.</li>
+<li><strong>Badges</strong>: the library and connect file lists call <code>listSessions()</code> lazily
+  per connection after the file list shows, and add "Unsaved session" with the
+  last activity age. A failure only shows a note, never blocks the list.</li>
+</ul>
+<h2 id="when-the-default-branch-moved">When the default branch moved</h2>
+<p>The base is the file at the session's base sha, "ours" is the default head and
+"theirs" is the session content.</p>
+<ol>
+<li>Default unchanged for the file: squash as is (other files may have moved;
+   the commit is built on the new head, so they are kept).</li>
+<li>Otherwise <code>mergeResume</code> (<code>src/resume/merge-resume.ts</code>) merges top-level
+   fields one by one and sections as whole units by index. Edits to different
+   sections merge.</li>
+<li>If both sides touched the same field or section, or the section list
+   changed shape while the other side edited it, or the base is unavailable,
+   <code>commit</code> throws <code>ConflictError</code>. The session is kept and the toolbar asks:
+   <strong>Keep mine</strong> commits the local content over the new head (<code>force</code>),
+   <strong>Take remote</strong> discards the session and loads the default branch version.</li>
+</ol>
+<p>A push rejected because the default branch moved after the fetch also surfaces
+as a conflict; Keep mine then retries on the fresh head.</p>
+<h2 id="template-repository">Template repository</h2>
+<p>The repo picker also links every provider's own new-repository page (GitHub,
+GitLab, Bitbucket, Codeberg and self-hosted instances), for users with no
+repo yet.</p>
+<p>Set <code>VITE_TEMPLATE_REPO_URL</code> (read from the server's environment at
+request time, see below) to offer "Create from the CommitCV template" on
+<code>/connect</code> and in the repo picker. It only links to the template for fork,
+import, or use-template instructions and exists for attribution. Unset, the
+option is hidden. In the repo picker:</p>
+<ul>
+<li>GitHub links to the template's <code>/generate</code> page ("Use this template"). The
+  user creates the repo there, adds it to the CommitCV app's installation, then
+  signs in again to pick it.</li>
+<li>Codeberg uses <code>VITE_CODEBERG_TEMPLATE_URL</code> when set.</li>
+<li>GitLab and Bitbucket link to their repository import pages with
+  <code>VITE_TEMPLATE_REPO_URL</code>.</li>
+</ul>
+<p>The official template is <code>https://github.com/CommitCV/resume</code>.</p>
+<h2 id="sign-in-page">Sign-in page</h2>
+<p><code>/signin</code> is the front door: it lists only the git hosts the server offers,
+then the repo picker, then sends the user to <code>/library</code>. Entry points (the
+library, the resume selector, "Reconnect", and the header's "Sign in with Git")
+link there. <code>/connect</code> handles pasting an access token directly; saved
+connections are viewed and removed from <code>/library</code>.</p>
+<h2 id="remote-previews">Remote previews</h2>
+<p>The library's remote cards show a first-page preview. It is rendered in the
+browser when the card scrolls into view, from the file already in the local
+clone, and cached in IndexedDB (<code>remote:&lt;connection&gt;:&lt;path&gt;</code>) with a hash of
+the content, so it refreshes only when the file changes. Nothing is written
+to the repository. Previews are not removed when a connection is.</p>
+<h2 id="card-actions">Card actions</h2>
+<p>Every library card, local or remote, has a three-dot button (and a right-click
+menu) with Open, Download JSON / Typst / PDF, and Delete. Delete asks for
+confirmation on the card. For a remote card it commits the deletion to the
+default branch and pushes it.</p>
+<h2 id="runtime-settings">Runtime settings</h2>
+<p>The client's public settings (<code>VITE_UMAMI_*</code>, <code>UMAMI_*</code>, <code>VITE_GITHUB_BOT_ID</code>,
+<code>VITE_GITHUB_APP_SLUG</code>, <code>VITE_TEMPLATE_REPO_URL</code>, <code>VITE_CODEBERG_TEMPLATE_URL</code>)
+are read from the server's environment each time it serves the page, so one
+image serves every environment and nothing needs a rebuild. The server writes
+them into a <code>&lt;script type="application/json" id="commitcv-config"&gt;</code> block
+(<code>server/runtime-config.ts</code>); a JSON block never runs, so the CSP is unchanged.
+Only that fixed list is exposed, and none of it is secret. A value set at build
+time is still used when the server does not provide one (local development).</p>
+
+
+
+
+
+
+
+
+
+
+
+
+                
+              </article>
+            </div>
+          
+          
+<script>var target=document.getElementById(location.hash.slice(1));target&&target.name&&(target.checked=target.name.startsWith("__tabbed_"))</script>
+        </div>
+        
+          <button type="button" class="md-top md-icon" data-md-component="top" hidden>
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M13 20h-2V8l-5.5 5.5-1.42-1.42L12 4.16l7.92 7.92-1.42 1.42L13 8z"/></svg>
+  Back to top
+</button>
+        
+      </main>
+      
+        <footer class="md-footer">
+  
+  <div class="md-footer-meta md-typeset">
+    <div class="md-footer-meta__inner md-grid">
+      <div class="md-copyright">
+  
+  
+    Made with
+    <a href="https://squidfunk.github.io/mkdocs-material/" target="_blank" rel="noopener">
+      Material for MkDocs
+    </a>
+  
+</div>
+      
+    </div>
+  </div>
+</footer>
+      
+    </div>
+    <div class="md-dialog" data-md-component="dialog">
+      <div class="md-dialog__inner md-typeset"></div>
+    </div>
+    
+    
+    
+      
+      
+      <script id="__config" type="application/json">{"annotate": null, "base": "..", "features": ["navigation.sections", "navigation.top", "content.code.copy"], "search": "../assets/javascripts/workers/search.a7633da7.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": null}</script>
+    
+    
+      <script src="../assets/javascripts/bundle.a5f9d56c.min.js"></script>
+      
+    
+  </body>
+</html>
